@@ -2,6 +2,19 @@
 
 **Ity Gaur** · University roll number **202401100400101** · AI316B
 
+## Submission files
+
+Open the [offline evidence gallery](evidence/index.html) after extracting the ZIP. The [deployment screenshot](evidence/cluster.png) shows [live kubectl output](evidence/cluster.txt) captured after restart. Run `node deployment-proof.cjs` in SetB to refresh it.
+
+| Deliverable | Files |
+|---|---|
+| Application source | [Angular](frontend/src/) · [Spring Boot](backend/src/) |
+| Dockerfiles | [Frontend](frontend/Dockerfile) · [Backend](backend/Dockerfile) |
+| Kubernetes manifests | [Application](k8s/) · [Monitoring](monitoring/) |
+| Monitoring configuration | [Prometheus](prometheus/prometheus.yml) · [Grafana](grafana/) |
+| Dashboard export | [JSON from the running Grafana instance](evidence/dashboard-export.json) |
+| Deployment and monitoring evidence | [Screenshots, logs and API responses](evidence/) |
+
 Angular 18 → Nginx → Spring Boot 3.3.5 → MySQL 8.4, deployed in `food-ordering` on a single K3s node. The [original paper and marking schemes](QUESTION-PAPER.md) are preserved.
 
 ## Open the local deployment
