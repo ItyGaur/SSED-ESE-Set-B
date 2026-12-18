@@ -21,7 +21,7 @@ wsl.exe -d SetB --exec docker exec setb-k3s kubectl -n food-ordering get pods,sv
 Grafana uses the account `admin`. Retrieve its generated password privately in PowerShell. Keep it out of screenshots and commits.
 
 ```powershell
-$b64 = wsl.exe -d SetB --exec docker exec setb-k3s kubectl -n food-ordering get secret grafana-auth -o jsonpath={.data.password}
+$b64 = wsl.exe -d SetB --exec docker exec setb-k3s kubectl -n food-ordering get secret grafana-auth -o 'jsonpath={.data.password}'
 [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($b64))
 ```
 
