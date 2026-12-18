@@ -19,7 +19,10 @@ async function application(page) {
   console.log(order.orderId);
 }
 (async()=>{
-  const browser=await chromium.launch({channel:'chrome',args:['--disable-gpu','--disable-background-networking']});
+  const browser=await chromium.launch({
+    ...(process.platform==='linux'?{executablePath:'/usr/bin/chromium'}:{channel:'chrome'}),
+    args:['--disable-gpu','--disable-background-networking','--disable-dev-shm-usage']
+  });
   try {
     const page=await browser.newPage({viewport:{width:1440,height:900}});
     if(process.argv[2]==='monitor') await require('./monitor.cjs')(page);
