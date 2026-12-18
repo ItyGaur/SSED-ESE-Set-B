@@ -4,7 +4,7 @@
 
 **University roll number** 202401100400101
 
-**Fork** https://github.com/atindeRR/SSED-ESE-Set-B
+**Fork** https://github.com/ItyGaur/SSED-ESE-Set-B
 
 The Angular client proxies menu and order requests to Spring Boot. Orders persist in MySQL on a Kubernetes volume. The local K3s cluster serves the app at http://127.0.0.1:18081 on the demonstration machine.
 

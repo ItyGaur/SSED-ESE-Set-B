@@ -130,4 +130,4 @@ The [rule](grafana/alert.yaml) evaluates every 10 seconds. It requires p95 above
 
 ## Submission status
 
-[GitHub fork](https://github.com/atindeRR/SSED-ESE-Set-B) · [PR draft](PR-DRAFT.md). Both images are public. GitHub push, the mandatory pull request and Moodle submission remain outstanding. Include the final PR URL with the Moodle submission. The original paper mentions Set A once, while the fork, title and both tasks are Set B.
+[GitHub fork](https://github.com/ItyGaur/SSED-ESE-Set-B) · [PR draft](PR-DRAFT.md). Both Docker images are public. The Moodle submission requires the fork URL, the pull request URL, source files and deployment evidence.
