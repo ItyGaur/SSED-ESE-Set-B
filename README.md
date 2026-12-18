@@ -1,5 +1,7 @@
 # Campus Eats | SSED ESE Set B
 
+**Ity Gaur** · University roll number **202401100400101** · AI316B
+
 Angular 18 → Nginx → Spring Boot 3.3.5 → MySQL 8.4, deployed in `food-ordering` on a single K3s node. The [original paper and marking schemes](QUESTION-PAPER.md) are preserved.
 
 ## Open the local deployment
@@ -42,7 +44,21 @@ node verify.cjs
 sh proof.sh > evidence/persistence.txt
 ```
 
-The [backend build](backend/Dockerfile) packages the Java 17 API with Maven and runs the JAR as an unprivileged user. The [frontend build](frontend/Dockerfile) uses a locked npm install and copies the Angular production output to unprivileged Nginx. The local tags are `setb/backend:1.0` and `setb/frontend:1.0`. The script imports both through `docker save | ctr images import` and reuses local images when present. Set `REBUILD=1` before running `sh q1.sh` to rebuild, then restart both application deployments for updated tags. No registry publication has taken place.
+The [backend build](backend/Dockerfile) packages the Java 17 API with Maven and runs the JAR as an unprivileged user. The [frontend build](frontend/Dockerfile) uses a locked npm install and copies the Angular production output to unprivileged Nginx. The local tags are `setb/backend:1.0` and `setb/frontend:1.0`. The script imports both through `docker save | ctr images import` and reuses local images when present. Set `REBUILD=1` before running `sh q1.sh` to rebuild, then restart both application deployments for updated tags.
+
+### Public Docker Hub images
+
+[Frontend](https://hub.docker.com/r/itygaur23/ssed-set-b-frontend/tags) · [Backend](https://hub.docker.com/r/itygaur23/ssed-set-b-backend/tags) · [Verified digests](evidence/docker-hub.json)
+
+```sh
+docker pull itygaur23/ssed-set-b-frontend:1.0
+docker pull itygaur23/ssed-set-b-backend:1.0
+docker tag itygaur23/ssed-set-b-frontend:1.0 setb/frontend:1.0
+docker tag itygaur23/ssed-set-b-backend:1.0 setb/backend:1.0
+sh q1.sh
+```
+
+On a fresh Linux amd64 node, use these commands in place of the local build step after starting K3s. The local aliases match the manifests. Both published images have the same filesystem layers as the tested deployment and identify Ity Gaur in the OCI author label.
 
 The [manifests](k8s/) use a ConfigMap for DNS, schema and port. The script renders the Secret template once with distinct random passwords and reuses it. Apply via the script to avoid literal placeholders. MySQL and the API use ClusterIP Services. A 1 Gi ReadWriteOnce PVC and Recreate strategy protect the MySQL data during pod replacement. The database connection uses local lab networking without TLS. Both app containers have CPU and memory requests and limits. Spring startup, liveness and readiness probes use `/health`. This endpoint reports process health. The order test separately checks database writes.
 
@@ -101,4 +117,4 @@ The [rule](grafana/alert.yaml) evaluates every 10 seconds. It requires p95 above
 
 ## Submission status
 
-[GitHub fork](https://github.com/atindeRR/SSED-ESE-Set-B) · [PR draft](PR-DRAFT.md). Registry publication, GitHub push, the mandatory pull request and Moodle submission remain outstanding. Fill in the student name, university roll number, approved image links and final PR URL before submission. The original paper mentions Set A once, while the fork, title and both tasks are Set B.
+[GitHub fork](https://github.com/atindeRR/SSED-ESE-Set-B) · [PR draft](PR-DRAFT.md). Both images are public. GitHub push, the mandatory pull request and Moodle submission remain outstanding. Include the final PR URL with the Moodle submission. The original paper mentions Set A once, while the fork, title and both tasks are Set B.

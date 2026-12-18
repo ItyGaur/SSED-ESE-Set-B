@@ -1,8 +1,8 @@
 # Deploy and monitor Campus Eats on Kubernetes (AI316B Set B)
 
-**Student** [Enter full name]
+**Student** Ity Gaur
 
-**University roll number** [Enter roll number]
+**University roll number** 202401100400101
 
 **Fork** https://github.com/atindeRR/SSED-ESE-Set-B
 
@@ -12,4 +12,4 @@ Prometheus scrapes Micrometer every 10 seconds. Grafana displays request rate, p
 
 See [setup and results](README.md), [order confirmation](evidence/order.png), [persistence check](evidence/persistence.txt), [dashboard](evidence/dashboard.png) and [alert](evidence/alert.png).
 
-Before submission, fill in the student details and published registry links. Include the resulting PR URL with the Moodle submission.
+**Docker Hub images (1.0)**  [Frontend](https://hub.docker.com/r/itygaur23/ssed-set-b-frontend/tags) · [Backend](https://hub.docker.com/r/itygaur23/ssed-set-b-backend/tags) · [Verified digests](evidence/docker-hub.json)

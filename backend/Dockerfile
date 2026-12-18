@@ -5,6 +5,7 @@ COPY src src
 RUN --mount=type=cache,target=/root/.m2 mvn -B -ntp package
 
 FROM eclipse-temurin:17-jre-alpine
+LABEL org.opencontainers.image.authors="Ity Gaur"
 WORKDIR /app
 COPY --from=build /api/target/food-api-1.0.0.jar app.jar
 USER 10001
